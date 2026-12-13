@@ -1,0 +1,131 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pegadas - Convite</title>
+  <meta name="theme-color" content="#111111">
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #111;
+      color: white;
+      font-family: Arial, sans-serif;
+      text-align: center;
+      padding: 20px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 420px;
+      background: #1d1d1d;
+      padding: 35px 24px;
+      border-radius: 18px;
+      border: 1px solid #333;
+    }
+
+    h1 {
+      font-size: 38px;
+      margin: 0 0 12px;
+      letter-spacing: 2px;
+    }
+
+    p {
+      color: #bbb;
+      line-height: 1.6;
+    }
+
+    button {
+      width: 100%;
+      padding: 16px;
+      margin-top: 20px;
+      background: #e6e6e6;
+      color: #111;
+      border: 0;
+      border-radius: 10px;
+      font-size: 17px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    #status {
+      margin-top: 20px;
+      font-size: 14px;
+    }
+
+    .code {
+      color: white;
+      font-size: 24px;
+      font-weight: bold;
+      letter-spacing: 3px;
+      margin-top: 20px;
+    }
+  </style>
+</head>
+
+<body>
+  <main class="container">
+    <h1>PEGADAS</h1>
+    <p>Você recebeu um convite para entrar em uma sala.</p>
+
+    <div class="code" id="codigo">Convite</div>
+
+    <button onclick="abrirJogo()">ABRIR PEGADAS</button>
+
+    <p id="status">
+      Se o aplicativo não abrir, confira se ele está instalado.
+    </p>
+  </main>
+
+  <script>
+    function obterCodigo() {
+      const parametros = new URLSearchParams(window.location.search);
+
+      let codigo = parametros.get("codigo") ||
+                   parametros.get("code") ||
+                   window.location.hash.substring(1);
+
+      if (!codigo) return "";
+
+      codigo = codigo.toUpperCase().trim();
+
+      if (/^[A-HJ-NP-Z2-9]{3}-?[A-HJ-NP-Z2-9]{3}$/.test(codigo)) {
+        return codigo.replace("-", "");
+      }
+
+      return "";
+    }
+
+    const codigo = obterCodigo();
+
+    document.getElementById("codigo").textContent =
+      codigo ? codigo.slice(0, 3) + "-" + codigo.slice(3) : "Sem código";
+
+    function abrirJogo() {
+      if (!codigo) {
+        document.getElementById("status").textContent =
+          "Este convite não contém um código válido.";
+        return;
+      }
+
+      document.getElementById("status").textContent =
+        "Tentando abrir o Pegadas...";
+
+      const link = "intent://sala/" + codigo +
+        "#Intent;scheme=pegadas;package=com.taturana.gamebase;end";
+
+      window.location.href = link;
+    }
+  </script>
+</body>
+</html>
